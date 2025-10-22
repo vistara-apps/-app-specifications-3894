@@ -1,62 +1,87 @@
-import { useState, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 
-export function useGameState() {
-  const [gameState, setGameState] = useState(() => {
-    // Load from localStorage on initialization
-    const saved = localStorage.getItem('arcadeVaultGameState');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch (error) {
-        console.error('Failed to parse saved game state:', error);
-      }
-    }
-    
-    return {
-      initialized: false,
-      highScore: 0,
-      totalGamesPlayed: 0,
-      skillRating: 0,
-      currentStreak: 0,
-      powerUpsInventory: {},
-      seasonPassActive: false,
-      ownedNFTs: [],
-      createdAt: new Date().toISOString(),
-      lastPlayedAt: null
-    };
+export const useGameState = () => {
+  const [gameState, setGameState] = useState({
+    isPlaying: false,
+    isPaused: false,
+    score: 0,
+    lives: 3,
+    level: 1,
+    powerUps: []
   });
 
-  // Save to localStorage whenever gameState changes
-  useEffect(() => {
-    localStorage.setItem('arcadeVaultGameState', JSON.stringify(gameState));
-  }, [gameState]);
+  const [stats, setStats] = useState({
+    highScore: 8750,
+    totalScore: 42350,
+    gamesPlayed: 127,
+    bestStreak: 15,
+    nftsOwned: 2,
+    skillRating: 742
+  });
 
-  const updateGameState = (updates) => {
-    setGameState(prevState => ({
-      ...prevState,
-      ...updates
+  const [achievements] = useState([
+    { id: 'bronze', tier: 'Bronze', unlocked: true, mintedAt: '2024-01-15' },
+    { id: 'silver', tier: 'Silver', unlocked: true, mintedAt: '2024-02-20' },
+    { id: 'gold', tier: 'Gold', unlocked: false },
+    { id: 'platinum', tier: 'Platinum', unlocked: false },
+    { id: 'diamond', tier: 'Diamond', unlocked: false }
+  ]);
+
+  const startGame = useCallback(() => {
+    setGameState(prev => ({
+      ...prev,
+      isPlaying: true,
+      isPaused: false,
+      score: 0,
+      lives: 3,
+      level: 1
     }));
-  };
+  }, []);
 
-  const resetGameState = () => {
-    const resetState = {
-      initialized: false,
-      highScore: 0,
-      totalGamesPlayed: 0,
-      skillRating: 0,
-      currentStreak: 0,
-      powerUpsInventory: {},
-      seasonPassActive: false,
-      ownedNFTs: [],
-      createdAt: new Date().toISOString(),
-      lastPlayedAt: null
-    };
-    setGameState(resetState);
-  };
+  const endGame = useCallback(() => {
+    setGameState(prev => {
+      const finalScore = prev.score;
+      
+      // Update stats
+      setStats(prevStats => ({
+        ...prevStats,
+        highScore: Math.max(prevStats.highScore, finalScore),
+        totalScore: prevStats.totalScore + finalScore,
+        gamesPlayed: prevStats.gamesPlayed + 1,
+        skillRating: Math.min(1000, prevStats.skillRating + Math.floor(finalScore / 100))
+      }));
+
+      return {
+        ...prev,
+        isPlaying: false,
+        isPaused: false
+      };
+    });
+  }, []);
+
+  const updateScore = useCallback((newScore) => {
+    setGameState(prev => ({
+      ...prev,
+      score: newScore,
+      level: Math.floor(newScore / 1000) + 1
+    }));
+  }, []);
+
+  const purchasePowerUp = useCallback((powerUp) => {
+    setGameState(prev => ({
+      ...prev,
+      powerUps: [...prev.powerUps, powerUp]
+    }));
+  }, []);
 
   return {
     gameState,
-    updateGameState,
-    resetGameState
+    setGameState,
+    stats,
+    achievements,
+    startGame,
+    endGame,
+    updateScore,
+    purchasePowerUp
   };
-}
+};

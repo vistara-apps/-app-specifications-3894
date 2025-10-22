@@ -18,33 +18,28 @@ export default {
         'text-muted': 'hsl(0, 0%, 65%)',
         'surface-hover': 'hsl(240, 12%, 16%)',
       },
-      borderRadius: {
-        'lg': '20px',
-        'md': '12px',
-        'sm': '8px',
-      },
-      boxShadow: {
-        'nft': '0 12px 48px hsla(190, 90%, 50%, 0.25)',
-        'card': '0 8px 24px hsla(270, 85%, 10%, 0.3)',
-        'glow': '0 0 40px hsla(270, 85%, 60%, 0.4)',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '40px',
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       animation: {
-        'pulse-slow': 'pulse 3s ease-in-out infinite',
-        'bounce-subtle': 'bounce 2s ease-in-out infinite',
         'glow': 'glow 2s ease-in-out infinite alternate',
+        'float': 'float 3s ease-in-out infinite',
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
       keyframes: {
         glow: {
           '0%': { boxShadow: '0 0 20px hsla(270, 85%, 60%, 0.3)' },
           '100%': { boxShadow: '0 0 40px hsla(270, 85%, 60%, 0.6)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
         }
+      },
+      backgroundImage: {
+        'gradient-vault': 'linear-gradient(135deg, hsl(270, 85%, 60%), hsl(190, 90%, 50%))',
+        'gradient-nft': 'linear-gradient(135deg, hsl(350, 100%, 70%), hsl(310, 100%, 80%))',
       }
     },
   },

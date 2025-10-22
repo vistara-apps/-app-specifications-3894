@@ -2,41 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: hsl(240, 15%, 8%);
-  --text: hsl(0, 0%, 98%);
-  --accent: hsl(190, 90%, 50%);
-  --primary: hsl(270, 85%, 60%);
-  --surface: hsl(240, 12%, 12%);
-  --gradient-vault: linear-gradient(135deg, hsl(270, 85%, 60%), hsl(190, 90%, 50%));
-}
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: var(--bg);
-  color: var(--text);
-  overflow-x: hidden;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-.gradient-vault {
-  background: var(--gradient-vault);
-}
-
-.game-glow {
-  box-shadow: 0 0 40px hsla(270, 85%, 60%, 0.4);
-}
-
-@media (max-width: 768px) {
+@layer base {
+  * {
+    border-color: hsl(240, 12%, 16%);
+  }
+  
   body {
-    font-size: 14px;
+    background: hsl(240, 15%, 8%);
+    color: hsl(0, 0%, 98%);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  canvas {
+    border-radius: 12px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-vault text-white font-semibold py-3 px-6 rounded-xl;
+    @apply hover:shadow-lg transform hover:scale-105 transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface hover:bg-surface-hover text-text border border-gray-700;
+    @apply font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .card {
+    @apply bg-surface border border-gray-800 rounded-xl p-6;
+    @apply shadow-lg backdrop-blur-sm;
+  }
+  
+  .nft-card {
+    @apply bg-gradient-nft p-1 rounded-xl;
+    box-shadow: 0 12px 48px hsla(190, 90%, 50%, 0.25);
+  }
+  
+  .game-canvas {
+    @apply bg-black/50 backdrop-blur border border-gray-700 rounded-xl;
+    @apply shadow-2xl;
   }
 }

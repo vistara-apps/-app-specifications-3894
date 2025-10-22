@@ -1,259 +1,139 @@
-import React, { useState } from 'react';
-import { Trophy, TrendingUp, Calendar, Users, Medal, Crown, Star } from 'lucide-react';
+import React from 'react';
+import { Crown, Medal, Trophy, TrendingUp } from 'lucide-react';
 
-export default function Leaderboard() {
-  const [timeFrame, setTimeFrame] = useState('allTime');
-  const [category, setCategory] = useState('highScore');
-
-  const timeFrames = [
-    { id: 'daily', label: 'Today', icon: '📅' },
-    { id: 'weekly', label: 'This Week', icon: '📊' },
-    { id: 'monthly', label: 'This Month', icon: '🗓️' },
-    { id: 'allTime', label: 'All Time', icon: '⭐' }
+const Leaderboard = () => {
+  const leaderboardData = [
+    { rank: 1, player: 'CryptoAce', score: 125430, nfts: 5, verified: true },
+    { rank: 2, player: 'GameMaster', score: 98765, nfts: 4, verified: true },
+    { rank: 3, player: 'PixelPro', score: 87654, nfts: 3, verified: true },
+    { rank: 4, player: 'VaultHunter', score: 76543, nfts: 3, verified: false },
+    { rank: 5, player: 'ReflexKing', score: 65432, nfts: 2, verified: false },
+    { rank: 6, player: 'ScoreChaser', score: 54321, nfts: 2, verified: false },
+    { rank: 7, player: 'You', score: 12345, nfts: 1, verified: false, isUser: true },
+    { rank: 8, player: 'ArcadeNoob', score: 11234, nfts: 1, verified: false },
+    { rank: 9, player: 'NewPlayer', score: 10123, nfts: 0, verified: false },
+    { rank: 10, player: 'Beginner', score: 9012, nfts: 0, verified: false },
   ];
-
-  const categories = [
-    { id: 'highScore', label: 'High Score', icon: Trophy },
-    { id: 'totalGames', label: 'Games Played', icon: TrendingUp },
-    { id: 'winStreak', label: 'Win Streak', icon: Star },
-    { id: 'skillRating', label: 'Skill Rating', icon: Medal }
-  ];
-
-  // Mock leaderboard data
-  const getLeaderboardData = () => {
-    const baseData = [
-      { rank: 1, player: 'CryptoGamer.eth', avatar: '🎮', value: 156750, change: '+2', nfts: 5, verified: true },
-      { rank: 2, player: 'SkillMaster', avatar: '⚡', value: 143200, change: '=', nfts: 4, verified: true },
-      { rank: 3, player: 'ArcadeKing', avatar: '👑', value: 139800, change: '+1', nfts: 4, verified: false },
-      { rank: 4, player: 'You', avatar: '🌟', value: 128100, change: '-2', nfts: 2, verified: false },
-      { rank: 5, player: 'GameWizard', avatar: '🧙', value: 121500, change: '+3', nfts: 3, verified: true },
-      { rank: 6, player: 'ReflexPro', avatar: '🎯', value: 118900, change: '=', nfts: 3, verified: false },
-      { rank: 7, player: 'SpeedRunner', avatar: '🏃', value: 115600, change: '+1', nfts: 2, verified: false },
-      { rank: 8, player: 'DigitalNinja', avatar: '🥷', value: 112300, change: '-1', nfts: 3, verified: true },
-      { rank: 9, player: 'PixelMaster', avatar: '🎨', value: 109800, change: '=', nfts: 2, verified: false },
-      { rank: 10, player: 'CodeBreaker', avatar: '💻', value: 107200, change: '+2', nfts: 1, verified: false }
-    ];
-
-    // Adjust values based on category
-    switch (category) {
-      case 'totalGames':
-        return baseData.map(item => ({ ...item, value: Math.floor(item.value / 1000) }));
-      case 'winStreak':
-        return baseData.map(item => ({ ...item, value: Math.floor(item.value / 10000) }));
-      case 'skillRating':
-        return baseData.map(item => ({ ...item, value: Math.floor(item.value / 200) }));
-      default:
-        return baseData;
-    }
-  };
-
-  const leaderboardData = getLeaderboardData();
-
-  const getValueSuffix = () => {
-    switch (category) {
-      case 'highScore': return ' pts';
-      case 'totalGames': return ' games';
-      case 'winStreak': return ' streak';
-      case 'skillRating': return '/1000';
-      default: return '';
-    }
-  };
 
   const getRankIcon = (rank) => {
     switch (rank) {
-      case 1: return '👑';
-      case 2: return '🥈';
-      case 3: return '🥉';
-      default: return rank;
-    }
-  };
-
-  const getRankBg = (rank) => {
-    switch (rank) {
-      case 1: return 'bg-warning/20 border-warning/30';
-      case 2: return 'bg-text-muted/20 border-text-muted/30';
-      case 3: return 'bg-warning/10 border-warning/20';
-      default: return 'bg-surface-hover border-surface-hover';
+      case 1:
+        return <Crown className="w-5 h-5 text-yellow-400" />;
+      case 2:
+        return <Medal className="w-5 h-5 text-gray-400" />;
+      case 3:
+        return <Trophy className="w-5 h-5 text-amber-600" />;
+      default:
+        return <span className="text-text-muted font-bold">#{rank}</span>;
     }
   };
 
   return (
-    <div className="space-y-8">
-      {/* Leaderboard Header */}
-      <div className="bg-surface rounded-lg p-6">
-        <div className="flex items-center gap-3 mb-6">
-          <Crown className="w-6 h-6 text-warning" />
+    <div className="space-y-6">
+      <div className="card">
+        <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold">Global Leaderboard</h2>
-        </div>
-
-        {/* Filters */}
-        <div className="space-y-4">
-          {/* Time Frame */}
-          <div>
-            <label className="block text-sm font-medium text-text-muted mb-2">Time Period</label>
-            <div className="flex flex-wrap gap-2">
-              {timeFrames.map((frame) => (
-                <button
-                  key={frame.id}
-                  onClick={() => setTimeFrame(frame.id)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    timeFrame === frame.id
-                      ? 'bg-primary text-white'
-                      : 'bg-surface-hover hover:bg-surface text-text-muted'
-                  }`}
-                >
-                  <span>{frame.icon}</span>
-                  <span>{frame.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Category */}
-          <div>
-            <label className="block text-sm font-medium text-text-muted mb-2">Category</label>
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setCategory(cat.id)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    category === cat.id
-                      ? 'bg-accent text-black'
-                      : 'bg-surface-hover hover:bg-surface text-text-muted'
-                  }`}
-                >
-                  <cat.icon className="w-4 h-4" />
-                  <span>{cat.label}</span>
-                </button>
-              ))}
-            </div>
+          <div className="flex items-center gap-2 text-sm text-text-muted">
+            <TrendingUp className="w-4 h-4" />
+            <span>Live Rankings</span>
           </div>
         </div>
-      </div>
 
-      {/* Top 3 Podium */}
-      <div className="grid md:grid-cols-3 gap-4 order-2 md:order-1">
-        {leaderboardData.slice(0, 3).map((player, index) => (
-          <div 
-            key={player.rank}
-            className={`relative p-6 rounded-lg border ${getRankBg(player.rank)} ${
-              index === 0 ? 'md:order-2' : index === 1 ? 'md:order-1' : 'md:order-3'
-            }`}
-          >
-            {/* Rank Badge */}
-            <div className={`absolute -top-3 left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full flex items-center justify-center text-lg ${
-              player.rank === 1 ? 'bg-warning' : player.rank === 2 ? 'bg-text-muted' : 'bg-warning/70'
-            }`}>
-              {getRankIcon(player.rank)}
-            </div>
-
-            <div className="text-center pt-2">
-              <div className="text-3xl mb-2">{player.avatar}</div>
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <h3 className="font-bold">{player.player}</h3>
-                {player.verified && <span className="text-accent">✓</span>}
-              </div>
-              <div className="text-2xl font-bold text-primary mb-1">
-                {player.value.toLocaleString()}{getValueSuffix()}
-              </div>
-              <div className="text-sm text-text-muted">
-                {player.nfts} NFTs • Rank {player.change}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Full Rankings */}
-      <div className="bg-surface rounded-lg p-6">
-        <h3 className="text-xl font-bold mb-6">Full Rankings</h3>
-        
-        <div className="space-y-2">
-          {leaderboardData.map((player) => (
-            <div 
-              key={player.rank}
-              className={`flex items-center justify-between p-4 rounded-lg transition-colors ${
-                player.player === 'You'
-                  ? 'bg-primary/20 border border-primary/30'
-                  : 'bg-surface-hover hover:bg-surface'
+        <div className="space-y-3">
+          {leaderboardData.map((entry) => (
+            <div
+              key={entry.rank}
+              className={`flex items-center justify-between p-4 rounded-lg border transition-all ${
+                entry.isUser
+                  ? 'bg-gradient-vault/10 border-primary shadow-lg'
+                  : 'bg-surface-hover border-gray-700 hover:border-gray-600'
               }`}
             >
               <div className="flex items-center gap-4">
-                {/* Rank */}
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-                  player.rank <= 3 ? getRankBg(player.rank).split(' ')[0] : 'bg-surface'
-                }`}>
-                  {getRankIcon(player.rank)}
+                <div className="w-8 h-8 flex items-center justify-center">
+                  {getRankIcon(entry.rank)}
                 </div>
-
-                {/* Player Info */}
+                
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl">{player.avatar}</span>
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
+                    entry.rank <= 3 ? 'bg-gradient-vault' : 'bg-gray-700'
+                  }`}>
+                    {entry.player.charAt(0)}
+                  </div>
+                  
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className={`font-semibold ${player.player === 'You' ? 'text-primary' : 'text-text'}`}>
-                        {player.player}
+                      <span className={`font-semibold ${
+                        entry.isUser ? 'text-primary' : 'text-text'
+                      }`}>
+                        {entry.player}
                       </span>
-                      {player.verified && (
-                        <span className="text-accent" title="Verified Player">✓</span>
+                      {entry.verified && (
+                        <div className="w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
+                          <span className="text-white text-xs">✓</span>
+                        </div>
                       )}
                     </div>
                     <div className="text-sm text-text-muted">
-                      {player.nfts} NFTs owned
+                      {entry.nfts} NFTs owned
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Score and Change */}
               <div className="text-right">
-                <div className="text-lg font-bold">
-                  {player.value.toLocaleString()}{getValueSuffix()}
+                <div className="font-bold text-lg">
+                  {entry.score.toLocaleString()}
                 </div>
-                <div className={`text-sm flex items-center gap-1 ${
-                  player.change.includes('+') ? 'text-success' :
-                  player.change.includes('-') ? 'text-danger' :
-                  'text-text-muted'
-                }`}>
-                  {player.change !== '=' && (
-                    <span>{player.change.includes('+') ? '↗' : '↘'}</span>
-                  )}
-                  <span>{player.change}</span>
-                </div>
+                <div className="text-sm text-text-muted">points</div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Load More */}
-        <div className="mt-6 text-center">
-          <button className="px-6 py-3 bg-primary hover:bg-purple-600 rounded-lg font-medium transition-colors">
-            Load More Players
-          </button>
+        <div className="mt-6 p-4 bg-accent/10 border border-accent/20 rounded-lg">
+          <div className="flex items-center gap-3">
+            <TrendingUp className="w-5 h-5 text-accent" />
+            <div>
+              <h4 className="font-semibold text-accent">Climb the Ranks!</h4>
+              <p className="text-sm text-text-muted">
+                Top 100 players get verified badges and exclusive tournament access
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Leaderboard Stats */}
-      <div className="grid md:grid-cols-3 gap-6">
-        <div className="bg-surface rounded-lg p-6 text-center">
-          <Users className="w-8 h-8 text-accent mx-auto mb-3" />
-          <div className="text-2xl font-bold">2,847</div>
-          <div className="text-text-muted">Total Players</div>
-        </div>
-        
-        <div className="bg-surface rounded-lg p-6 text-center">
-          <TrendingUp className="w-8 h-8 text-success mx-auto mb-3" />
-          <div className="text-2xl font-bold">156,750</div>
-          <div className="text-text-muted">Highest Score</div>
-        </div>
-        
-        <div className="bg-surface rounded-lg p-6 text-center">
-          <Calendar className="w-8 h-8 text-warning mx-auto mb-3" />
-          <div className="text-2xl font-bold">47</div>
-          <div className="text-text-muted">Days Active</div>
+      {/* Weekly Tournament Leaderboard */}
+      <div className="card">
+        <h3 className="text-lg font-semibold mb-4">Weekly Tournament</h3>
+        <div className="text-center py-8">
+          <div className="w-16 h-16 bg-gradient-vault rounded-full flex items-center justify-center mx-auto mb-4">
+            <Trophy className="w-8 h-8 text-white" />
+          </div>
+          <h4 className="text-xl font-bold mb-2">Lightning Tournament</h4>
+          <p className="text-text-muted mb-4">Next tournament starts in 2 days</p>
+          <div className="grid grid-cols-3 gap-4 mb-6">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-warning">0.5 ETH</div>
+              <div className="text-sm text-text-muted">1st Place</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-accent">0.3 ETH</div>
+              <div className="text-sm text-text-muted">2nd Place</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-success">0.2 ETH</div>
+              <div className="text-sm text-text-muted">3rd Place</div>
+            </div>
+          </div>
+          <button className="btn-primary">
+            Join Tournament (0.01 ETH)
+          </button>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default Leaderboard;
